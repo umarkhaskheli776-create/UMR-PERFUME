@@ -1,0 +1,322 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A luxury fragrance product in the UMR PERFUME catalog.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "subtitle": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 1200 },
+        "category": { "type": "string", "maxLength": 60 },
+        "size": { "type": "string", "maxLength": 20 },
+        "price": { "type": "number" },
+        "salePrice": { "type": "number" },
+        "stock": { "type": "number" },
+        "soldCount": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "imageUrls": { "type": "array", "description": "Up to 6 product gallery image URLs or cloud media references." },
+        "videoUrl": { "type": "string", "maxLength": 500 },
+        "notesTop": { "type": "string", "maxLength": 160 },
+        "notesHeart": { "type": "string", "maxLength": 160 },
+        "notesBase": { "type": "string", "maxLength": 160 },
+        "longevity": { "type": "string", "maxLength": 60 },
+        "isActive": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "description",
+        "category",
+        "size",
+        "price",
+        "salePrice",
+        "stock",
+        "soldCount",
+        "imageUrl",
+        "isActive",
+        "featured",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Private customer order record containing shipping details, payment method, and AI fulfillment metadata.",
+      "type": "object",
+      "properties": {
+        "orderCode": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 120 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "address": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "postalCode": { "type": "string", "maxLength": 20 },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["COD", "JazzCash", "Easypaisa", "BankTransfer", "Card"]
+        },
+        "paymentReference": { "type": "string", "maxLength": 100 },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["unpaid_cod", "pending_verification", "verified_paid", "flagged"]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending_verification",
+            "ai_confirmed",
+            "packed",
+            "dispatched",
+            "out_for_delivery",
+            "delivered",
+            "cancelled"
+          ]
+        },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "courier": { "type": "string", "maxLength": 60 },
+        "trackingNumber": { "type": "string", "maxLength": 80 },
+        "aiDecision": { "type": "object" },
+        "adminNotes": { "type": "string", "maxLength": 500 },
+        "language": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderCode",
+        "customerUid",
+        "customerName",
+        "phone",
+        "city",
+        "address",
+        "paymentMethod",
+        "paymentStatus",
+        "status",
+        "items",
+        "subtotal",
+        "shippingFee",
+        "totalAmount",
+        "courier",
+        "language",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "Public non-PII parcel tracking status keyed by orderCode.",
+      "type": "object",
+      "properties": {
+        "orderCode": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "maxLength": 40 },
+        "paymentStatus": { "type": "string", "maxLength": 40 },
+        "city": { "type": "string", "maxLength": 60 },
+        "courier": { "type": "string", "maxLength": 60 },
+        "trackingNumber": { "type": "string", "maxLength": 80 },
+        "estimatedDelivery": { "type": "string", "maxLength": 80 },
+        "aiNote": { "type": "string", "maxLength": 300 },
+        "totalAmount": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderCode",
+        "orderId",
+        "status",
+        "paymentStatus",
+        "city",
+        "courier",
+        "estimatedDelivery",
+        "totalAmount",
+        "updatedAt"
+      ]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Global storefront, payment account, and AI autopilot settings controlled by Admin.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "maxLength": 80 },
+        "founderName": { "type": "string", "maxLength": 80 },
+        "announcementText": { "type": "string", "maxLength": 200 },
+        "freeDeliveryThreshold": { "type": "number" },
+        "standardDeliveryFee": { "type": "number" },
+        "codEnabled": { "type": "boolean" },
+        "onlinePaymentEnabled": { "type": "boolean" },
+        "jazzcashNumber": { "type": "string", "maxLength": 40 },
+        "easypaisaNumber": { "type": "string", "maxLength": 40 },
+        "bankIban": { "type": "string", "maxLength": 60 },
+        "aiAutopilotEnabled": { "type": "boolean" },
+        "aiAutoApproveMaxCod": { "type": "number" },
+        "launchDate": { "type": "string", "maxLength": 40 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "preferredCourier": { "type": "string", "maxLength": 60 },
+        "pickupCity": { "type": "string", "maxLength": 60 },
+        "pickupAddress": { "type": "string", "maxLength": 300 },
+        "pickupPhone": { "type": "string", "maxLength": 30 },
+        "pickupAddressCode": { "type": "string", "maxLength": 60 },
+        "riderWhatsapp": { "type": "string", "maxLength": 30 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "brandName",
+        "founderName",
+        "freeDeliveryThreshold",
+        "standardDeliveryFee",
+        "codEnabled",
+        "onlinePaymentEnabled",
+        "aiAutopilotEnabled",
+        "aiAutoApproveMaxCod",
+        "launchDate",
+        "updatedAt"
+      ]
+    },
+    "AdVideo": {
+      "title": "AdVideo",
+      "description": "Public promotional campaign video for UMR PERFUME storefront.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "caption": { "type": "string", "maxLength": 300 },
+        "videoUrl": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "posterUrl": { "type": "string", "maxLength": 500 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "isActive": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "videoUrl",
+        "isActive",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BrandMedia": {
+      "title": "BrandMedia",
+      "description": "Permanent cloud-stored brand logo or product photo image persisted in Firestore.",
+      "type": "object",
+      "properties": {
+        "mimeType": { "type": "string", "enum": ["image/png", "image/jpeg", "image/webp"], "maxLength": 40 },
+        "dataUrl": { "type": "string", "minLength": 20, "maxLength": 450000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["mimeType", "dataUrl", "updatedAt"]
+    },
+    "VideoAsset": {
+      "title": "VideoAsset",
+      "description": "Metadata manifest for permanent chunked cloud videos stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "mimeType": { "type": "string", "enum": ["video/mp4", "video/webm", "video/quicktime"], "maxLength": 40 },
+        "totalChunks": { "type": "number" },
+        "byteLength": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["mimeType", "totalChunks", "byteLength", "createdAt", "updatedAt"]
+    },
+    "VideoChunk": {
+      "title": "VideoChunk",
+      "description": "Fixed-size base64 video chunk belonging to a VideoAsset parent.",
+      "type": "object",
+      "properties": {
+        "index": { "type": "number" },
+        "data": { "type": "string", "minLength": 1, "maxLength": 400000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["index", "data", "updatedAt"]
+    },
+    "StoreMetrics": {
+      "title": "StoreMetrics",
+      "description": "Aggregate all-time app open views and unique visitor counters.",
+      "type": "object",
+      "properties": {
+        "totalViews": { "type": "number" },
+        "uniqueVisitors": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["totalViews", "uniqueVisitors", "updatedAt"]
+    },
+    "DailyView": {
+      "title": "DailyView",
+      "description": "Daily app open views and unique visitors keyed by YYYY-MM-DD.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "views": { "type": "number" },
+        "uniqueVisitors": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["date", "views", "uniqueVisitors", "updatedAt"]
+    },
+    "AiOpsLog": {
+      "title": "AiOpsLog",
+      "description": "Admin-only audit trail of automated AI decisions and manual overrides.",
+      "type": "object",
+      "properties": {
+        "orderCode": { "type": "string", "maxLength": 32 },
+        "action": { "type": "string", "maxLength": 80 },
+        "actor": { "type": "string", "enum": ["AI_AUTOPILOT", "ADMIN_MANUAL"] },
+        "details": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderCode", "action", "actor", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Catalog of UMR PERFUME fragrances. Publicly readable, admin writable."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders with PII, isolated to order owner and verified admin."
+    },
+    "/order_tracking/{orderCode}": {
+      "schema": { "$ref": "#/entities/OrderTracking" },
+      "description": "Public non-PII parcel tracking status by exact order code."
+    },
+    "/store_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Storefront & AI Autopilot configuration."
+    },
+    "/ad_videos/{adId}": {
+      "schema": { "$ref": "#/entities/AdVideo" },
+      "description": "Public promotional campaign videos for UMR PERFUME storefront. Publicly readable, admin writable."
+    },
+    "/brand_media/{mediaId}": {
+      "schema": { "$ref": "#/entities/BrandMedia" },
+      "description": "Permanent cloud-stored custom brand logo and product image media. Publicly gettable, admin writable."
+    },
+    "/video_assets/{videoId}": {
+      "schema": { "$ref": "#/entities/VideoAsset" },
+      "description": "Permanent cloud-stored video metadata manifests. Publicly gettable, admin writable."
+    },
+    "/video_assets/{videoId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/VideoChunk" },
+      "description": "Binary base64 chunks for permanent cloud videos. Publicly readable when parent VideoAsset exists, admin writable."
+    },
+    "/store_metrics/{metricId}": {
+      "schema": { "$ref": "#/entities/StoreMetrics" },
+      "description": "All-time app view & unique visitor totals. Incrementable by +1 on visit, readable by admin only."
+    },
+    "/daily_views/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyView" },
+      "description": "Daily app view & unique visitor counts. Incrementable by +1 on visit, readable by admin only."
+    },
+    "/ai_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AiOpsLog" },
+      "description": "AI & Admin operations audit log."
+    }
+  }
+}

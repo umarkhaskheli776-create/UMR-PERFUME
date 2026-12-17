@@ -1,0 +1,6 @@
+{
+  "name": "UMR PERFUME",
+  "description": "Shop UMR PERFUME luxury 30ML Eau de Parfum & Cool Water by Umar Khaskheli. Order online with Cash on Delivery across Pakistan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

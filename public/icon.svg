@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#7B1426"/>
+  <rect x="28" y="28" width="456" height="456" rx="76" fill="none" stroke="#D4AF37" stroke-width="4" stroke-opacity="0.6"/>
+  <path d="M136 276 L156 176 L212 224 L256 146 L300 224 L356 176 L376 276 Z" fill="#D4AF37"/>
+  <circle cx="156" cy="164" r="10" fill="#F2D77D"/>
+  <circle cx="256" cy="134" r="12" fill="#F2D77D"/>
+  <circle cx="356" cy="164" r="10" fill="#F2D77D"/>
+  <rect x="136" y="288" width="240" height="18" rx="6" fill="#D4AF37"/>
+  <text x="256" y="380" text-anchor="middle" font-family="Georgia, serif" font-size="82" font-weight="700" letter-spacing="10" fill="#F5E6C4">UMR</text>
+</svg>
